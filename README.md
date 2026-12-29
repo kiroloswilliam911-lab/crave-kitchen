@@ -1,0 +1,1 @@
+# crave. kitchen\n\n    pip install -r requirements.txt\n    python app.py\n\nThen open http://127.0.0.1:5000\n

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ brand.name }} {{ brand.sub }} – {{ hero.line1 }} {{ hero.line2 }}</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;800&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="page">
+<div class="blob"></div>
+<nav>
+<div class="logo"><i>❦</i><div>{{ brand.name }}<small>{{ brand.sub }}</small></div></div>
+<ul>{% for link in nav %}<li><a href="#{{ link }}">{{ link }}</a></li>{% endfor %}</ul>
+<a class="btn" href="#order">order online <span>↗</span></a>
+</nav>
+
+<h1><span>{{ hero.line1 }}</span><span>{{ hero.line2 }}</span></h1>
+
+<div class="stage">
+<div class="burger" id="burger" style="aspect-ratio:1000/{{ (1000 / burger_ar) | round(1) }}" role="button" tabindex="0" aria-pressed="false" aria-label="Burger. Press to assemble or explode it.">
+{% for l in layers %}<div class="layer" style="left:{{ l.left }}%;top:{{ l.top }}%;width:{{ l.w }}%;--dx:{{ l.dx }};--dy:{{ l.dy }};--r:{{ l.r }}deg;--delay:{{ l.delay }}s;--bt:{{ l.bt }}s;z-index:{{ l.z }}"><img alt="" src="{{ url_for('static', filename=l.file) }}"></div>
+{% endfor %}{% for p in particles %}<img class="particle" alt="" src="{{ url_for('static', filename=p.file) }}" style="--px:{{ p.px }};--py:{{ p.py }};--s:{{ p.sz }};--r:{{ p.r }}deg;--i:{{ loop.index0 }}">
+{% endfor %}</div>
+
+<div class="pills" id="ingredients" role="group" aria-label="Ingredients">
+{% for item in ingredients %}<button class="pill" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ item }}<b>+</b></button>
+{% endfor %}</div>
+
+<div class="tag">
+<h2>{{ hero.tagline | safe }}</h2>
+<p>{{ hero.text }}</p>
+<a class="btn dark" href="#menu">explore menu <span>↗</span></a>
+</div>
+</div>
+
+<div class="badge">MADE FRESH<br>EVERY DAY</div>
+</div>
+
+<div class="band cream" id="menu"><div class="wrap">
+<div class="menu-head"><h2 class="sec" data-en="the menu" data-ar="المنيو">the menu</h2>
+<button type="button" class="btn dark" id="langBtn" aria-pressed="false" aria-label="Switch menu language to Arabic">عربي</button></div>
+<div class="cards">
+{% for m in menu %}<article class="card"><h3 data-en="{{ m.name }}" data-ar="{{ m.name_ar }}">{{ m.name }}</h3><p data-en="{{ m.desc }}" data-ar="{{ m.desc_ar }}">{{ m.desc }}</p>
+<div class="row"><span class="price">${{ m.price }}</span>
+<button class="btn cream-btn add" data-id="{{ m.id }}" data-name="{{ m.name }}" data-price="{{ m.price }}">add to order <span>+</span></button></div></article>
+{% endfor %}</div></div></div>
+
+<div class="band" id="about"><div class="wrap two">
+<div><h2 class="sec">made the<br>slow way.</h2>
+<p class="lead">crave. started as a single grill and one rule: nothing frozen, nothing rushed. we bake our buns every morning, grind our beef in-house and mix the secret sauce in small batches.</p></div>
+<ul class="stats">{% for n, label in stats %}<li><b>{{ n }}</b><span>{{ label }}</span></li>{% endfor %}</ul>
+</div></div>
+
+<div class="band cream" id="order"><div class="wrap two">
+<div><h2 class="sec">your order</h2>
+<ul id="cart" class="cart" aria-live="polite"></ul>
+<p class="empty" id="empty">nothing here yet. add a burger from the menu.</p>
+<p class="total">total <b id="total">$0</b></p></div>
+<form id="orderForm" class="form" novalidate>
+<label>name<input name="name" autocomplete="name" required></label>
+<label>phone<input name="phone" type="tel" autocomplete="tel" required></label>
+<label>address or pickup note<input name="note"></label>
+<p class="msg" id="orderMsg" role="status"></p>
+<button class="btn dark" type="submit">place order <span>↗</span></button>
+</form></div></div>
+
+<div class="band" id="location"><div class="wrap two">
+<div><h2 class="sec">find us.</h2>
+<p class="lead">{{ info.address }}</p>
+<ul class="hours">{% for d, h in info.hours %}<li><span>{{ d }}</span><span>{{ h }}</span></li>{% endfor %}</ul></div>
+<div class="mapbox" role="img" aria-label="Stylised map with a pin at crave. kitchen"><svg viewBox="0 0 300 220"><path d="M0 70h300M0 150h300M80 0v220M200 0v220M0 20l300 180" stroke="#f4e8d8" stroke-opacity=".35" stroke-width="10" fill="none"/><path d="M200 70c-14-30 30-30 16 0l-8 14z" fill="#f4e8d8" transform="translate(-8 14) scale(1.6) translate(-72 -34)"/></svg></div>
+</div></div>
+
+<div class="band cream" id="contact"><div class="wrap two">
+<div><h2 class="sec">say hi.</h2>
+<p class="lead">catering, parties or just a compliment to the grill: {{ info.email }}</p></div>
+<form id="contactForm" class="form" novalidate>
+<label>email<input name="email" type="email" autocomplete="email" required></label>
+<label>message<textarea name="msg" rows="4" required></textarea></label>
+<p class="msg" id="contactMsg" role="status"></p>
+<button class="btn dark" type="submit">send message <span>↗</span></button>
+</form></div></div>
+<footer class="site-foot">© crave. kitchen</footer>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
